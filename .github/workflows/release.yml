@@ -25,11 +25,23 @@ jobs:
         shell: pwsh
         run: ./scripts/package.ps1 -Version "${{ github.ref_name }}"
 
-      - name: Create GitHub Release
+      - name: Publish GitHub Release
         shell: pwsh
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           $tag = "${{ github.ref_name }}"
           $assets = @(Get-ChildItem -LiteralPath dist/release -File | ForEach-Object { $_.FullName })
-          gh release create $tag $assets --title "wopen $tag" --generate-notes --verify-tag
+          gh release view $tag *> $null
+          if ($LASTEXITCODE -eq 0) {
+            # A release for this tag was already published (for example by
+            # scripts/publish.ps1 from a machine without Actions): refresh its
+            # assets with the CI-built copies instead of failing.
+            Write-Host "Release $tag already exists; uploading assets with --clobber."
+            gh release upload $tag $assets --clobber
+          } else {
+            gh release create $tag $assets --title "wopen $tag" --generate-notes --verify-tag
+          }
+          if ($LASTEXITCODE -ne 0) {
+            throw "Publishing release $tag failed (exit code $LASTEXITCODE)."
+          }
