@@ -1,0 +1,10 @@
+# Build output
+/dist/
+/open.exe
+*.exe
+*.test
+*.out
+
+# Local tooling
+.idea/
+.vscode/

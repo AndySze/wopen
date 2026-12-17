@@ -1,0 +1,18 @@
+{
+    "version": "@@VERSION@@",
+    "description": "A macOS-style `open` command for Windows. | Windows 下的类 macOS `open` 命令",
+    "homepage": "https://github.com/AndySze/wopen",
+    "license": "MIT",
+    "architecture": {
+        "64bit": {
+            "url": "https://github.com/AndySze/wopen/releases/download/v@@VERSION@@/wopen_@@VERSION@@_windows_amd64.zip",
+            "hash": "@@SHA256_AMD64@@"
+        },
+        "arm64": {
+            "url": "https://github.com/AndySze/wopen/releases/download/v@@VERSION@@/wopen_@@VERSION@@_windows_arm64.zip",
+            "hash": "@@SHA256_ARM64@@"
+        }
+    },
+    "bin": "open.exe",
+    "checkver": "github"
+}

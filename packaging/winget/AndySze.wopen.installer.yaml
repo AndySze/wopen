@@ -1,0 +1,18 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.installer.1.10.0.schema.json
+PackageIdentifier: AndySze.wopen
+PackageVersion: @@VERSION@@
+InstallerType: zip
+NestedInstallerType: portable
+NestedInstallerFiles:
+  - RelativeFilePath: open.exe
+    PortableCommandAlias: open
+UpgradeBehavior: install
+Installers:
+  - Architecture: x64
+    InstallerUrl: https://github.com/AndySze/wopen/releases/download/v@@VERSION@@/wopen_@@VERSION@@_windows_amd64.zip
+    InstallerSha256: @@SHA256_AMD64@@
+  - Architecture: arm64
+    InstallerUrl: https://github.com/AndySze/wopen/releases/download/v@@VERSION@@/wopen_@@VERSION@@_windows_arm64.zip
+    InstallerSha256: @@SHA256_ARM64@@
+ManifestType: installer
+ManifestVersion: 1.10.0

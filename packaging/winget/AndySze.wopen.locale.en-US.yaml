@@ -1,0 +1,26 @@
+# yaml-language-server: $schema=https://aka.ms/winget-manifest.defaultLocale.1.10.0.schema.json
+PackageIdentifier: AndySze.wopen
+PackageVersion: @@VERSION@@
+PackageLocale: en-US
+Publisher: AndySze
+PublisherUrl: https://github.com/AndySze
+PublisherSupportUrl: https://github.com/AndySze/wopen/issues
+PackageName: wopen
+PackageUrl: https://github.com/AndySze/wopen
+License: MIT
+LicenseUrl: https://github.com/AndySze/wopen/blob/main/LICENSE
+Copyright: Copyright (c) 2026 AndySze
+ShortDescription: A macOS-style `open` command for Windows.
+Description: |-
+  A macOS-style `open` command for Windows. Open files, folders, and URLs from PowerShell, cmd, or Git Bash with one short command, using the apps Windows already has.
+  Windows 下的类 macOS `open` 命令：一条命令用默认程序打开文件、目录和网址。
+Tags:
+  - open
+  - cli
+  - terminal
+  - file-explorer
+  - browser
+  - productivity
+ReleaseNotesUrl: https://github.com/AndySze/wopen/releases/tag/v@@VERSION@@
+ManifestType: defaultLocale
+ManifestVersion: 1.10.0
